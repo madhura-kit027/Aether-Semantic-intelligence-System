@@ -1,0 +1,14 @@
+{
+  "name": "Aether: Strategic Knowledge Base (KB) OS",
+  "description": "An AI-native Knowledge Base platform that transforms unstructured multimodal data (PDFs, Images, Text) into a structured, interactive strategic command center using Gemini AI, D3.js graphs, and real-time analytics.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "Multimodal AI Synthesis",
+    "Interactive D3.js Knowledge Mapping",
+    "Strategic Intelligence Dashboarding",
+    "Real-time Data Density Analysis"
+  ]
+}

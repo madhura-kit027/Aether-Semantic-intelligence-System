@@ -35,13 +35,13 @@ export default function IntelligenceDashboard({ insights }: IntelligenceDashboar
   const { documents, graph } = useStore();
   
   const chartData = React.useMemo(() => [
-    { name: "Strategic", val: insights.length > 0 ? 80 + Math.random() * 20 : 0 },
-    { name: "Operational", val: documents.length > 0 ? 40 + Math.random() * 40 : 0 },
-    { name: "Data Density", val: documents.length > 0 ? Math.min(100, documents.length * 20) : 0 },
-    { name: "Coherence", val: graph.nodes.length > 0 ? Math.min(100, 70 + (graph.links.length / 2)) : 0 },
+    { name: "Strategic", val: insights?.length > 0 ? 80 + Math.random() * 20 : 0 },
+    { name: "Operational", val: documents?.length > 0 ? 40 + Math.random() * 40 : 0 },
+    { name: "Data Density", val: documents?.length > 0 ? Math.min(100, documents.length * 20) : 0 },
+    { name: "Coherence", val: graph?.nodes?.length > 0 ? Math.min(100, 70 + ((graph?.links?.length || 0) / 2)) : 0 },
   ], [insights, documents, graph]);
 
-  const totalTokens = documents.reduce((acc, d) => acc + (d.content?.length || 0), 0);
+  const totalTokens = (documents || []).reduce((acc, d) => acc + (d.content?.length || 0), 0);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-full overflow-y-auto pr-2 custom-scrollbar pb-12">
@@ -123,7 +123,7 @@ export default function IntelligenceDashboard({ insights }: IntelligenceDashboar
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <AnimatePresence mode="popLayout">
-            {insights.map((insight, idx) => (
+            {(insights || []).map((insight, idx) => (
               <motion.div
                 key={insight.title}
                 initial={{ opacity: 0, y: 20 }}

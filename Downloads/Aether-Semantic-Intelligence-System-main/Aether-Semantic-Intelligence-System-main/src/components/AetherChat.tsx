@@ -57,7 +57,7 @@ export default function AetherChat() {
       const context = await performRAG(userMsg);
       
       // 2. Chat with Gemini
-      const history = messages.map(m => ({
+      const history = (messages || []).map(m => ({
         role: m.role,
         parts: [{ text: m.content }]
       }));
@@ -121,14 +121,14 @@ export default function AetherChat() {
 
       {/* Messages area */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar bg-[radial-gradient(circle_at_bottom_right,_rgba(59,130,246,0.03),_transparent_40%)]">
-        {messages.length === 0 && (
+        {(messages || []).length === 0 && (
           <div className="h-full flex flex-col items-center justify-center opacity-30 text-center px-12">
             <Sparkles className="w-12 h-12 mb-4 text-aether-accent" />
             <p className="text-sm font-medium">Neural link established. Ask a strategic question about your uploaded Intelligence Sources.</p>
           </div>
         )}
         <AnimatePresence initial={false}>
-          {messages.map((msg, i) => (
+          {(messages || []).map((msg, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 10 }}

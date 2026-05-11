@@ -25,7 +25,7 @@ export default function KnowledgeGraph({ data }: KnowledgeGraphProps) {
   const { setSelectedNodeId, selectedNodeId } = useStore();
 
   useEffect(() => {
-    if (!svgRef.current || !containerRef.current || !data.nodes.length) return;
+    if (!svgRef.current || !containerRef.current || !data?.nodes?.length) return;
 
     const width = containerRef.current.clientWidth;
     const height = containerRef.current.clientHeight;
@@ -62,8 +62,8 @@ export default function KnowledgeGraph({ data }: KnowledgeGraphProps) {
 
     svg.call(zoom);
 
-    const simulation = d3.forceSimulation<Node>(data.nodes)
-      .force("link", d3.forceLink<Node, Link>(data.links).id((d) => d.id).distance(100))
+    const simulation = d3.forceSimulation<Node>(data?.nodes || [])
+      .force("link", d3.forceLink<Node, Link>(data?.links || []).id((d) => d.id).distance(100))
       .force("charge", d3.forceManyBody().strength(-300))
       .force("x", d3.forceX(width / 2).strength(0.1))
       .force("y", d3.forceY(height / 2).strength(0.1))
@@ -73,7 +73,7 @@ export default function KnowledgeGraph({ data }: KnowledgeGraphProps) {
       .velocityDecay(0.4); 
 
     // Initialize node positions to prevent "flying in" from the corner
-    data.nodes.forEach(n => {
+    (data?.nodes || []).forEach(n => {
       if (n.x === undefined) n.x = width / 2 + (Math.random() - 0.5) * 100;
       if (n.y === undefined) n.y = height / 2 + (Math.random() - 0.5) * 100;
     });
@@ -82,14 +82,14 @@ export default function KnowledgeGraph({ data }: KnowledgeGraphProps) {
       .attr("stroke", "#ffffff")
       .attr("stroke-opacity", 0.1)
       .selectAll("line")
-      .data(data.links)
+      .data(data?.links || [])
       .join("line")
       .attr("stroke-width", (d) => Math.sqrt(d.value) * 1)
       .attr("class", "transition-all duration-300");
 
     const nodeGroup = g.append("g")
       .selectAll("g")
-      .data(data.nodes)
+      .data(data?.nodes || [])
       .join("g")
       .attr("class", "cursor-pointer")
       .on("click", (event, d) => {
@@ -131,7 +131,7 @@ export default function KnowledgeGraph({ data }: KnowledgeGraphProps) {
       }
 
       const neighbors = new Set<string>();
-      data.links.forEach(l => {
+      (data?.links || []).forEach(l => {
         if ((l.source as Node).id === id) neighbors.add((l.target as Node).id);
         if ((l.target as Node).id === id) neighbors.add((l.source as Node).id);
       });

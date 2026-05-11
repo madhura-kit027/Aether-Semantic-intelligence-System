@@ -40,9 +40,8 @@ import AetherBento from "./components/AetherBento";
 import AetherChat from "./components/AetherChat";
 import AetherTimeline from "./components/AetherTimeline";
 import CollaborationLayer from "./components/CollaborationLayer";
-import QuizSystem from "./components/QuizSystem";
 
-type Tab = "dashboard" | "graph" | "chat" | "timeline" | "cyber" | "quiz";
+type Tab = "dashboard" | "graph" | "chat" | "timeline" | "cyber";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>("dashboard");
@@ -313,12 +312,6 @@ AUTHENTICATED LEVEL 5 REPORT. PROPERTY OF AETHER STRATEGIC COMMAND.
               active={activeTab === 'cyber'} 
               onClick={() => setActiveTab('cyber')} 
             />
-            <NavItem 
-              icon={<Trophy className="w-5 h-5" />} 
-              label="Neural Quiz" 
-              active={activeTab === 'quiz'} 
-              onClick={() => setActiveTab('quiz')} 
-            />
           </div>
 
           <div className="pt-8 px-2">
@@ -398,10 +391,10 @@ AUTHENTICATED LEVEL 5 REPORT. PROPERTY OF AETHER STRATEGIC COMMAND.
                     <div>
                         <div className="flex items-center gap-2 mb-1">
                              <div className="h-1 shadow-glow shadow-aether-accent/40 w-8 bg-aether-accent rounded-full" />
-                             <span className="tech-label font-black text-aether-accent">Tab Index: 0{["dashboard", "graph", "chat", "timeline", "cyber", "quiz"].indexOf(activeTab) + 1}</span>
+                             <span className="tech-label font-black text-aether-accent">Tab Index: 0{["dashboard", "graph", "chat", "timeline", "cyber"].indexOf(activeTab) + 1}</span>
                         </div>
                         <h1 className="text-4xl font-black tracking-tighter uppercase">
-                            {activeTab === 'quiz' ? 'Neural Assessment' : activeTab} VIEW
+                            {activeTab} VIEW
                         </h1>
                     </div>
                 </div>
@@ -547,11 +540,6 @@ AUTHENTICATED LEVEL 5 REPORT. PROPERTY OF AETHER STRATEGIC COMMAND.
                                     )}
                                 </div>
                             </div>
-                        </motion.div>
-                    )}
-                    {activeTab === 'quiz' && (
-                        <motion.div key="quiz" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="h-full">
-                            <QuizSystem />
                         </motion.div>
                     )}
                 </AnimatePresence>
